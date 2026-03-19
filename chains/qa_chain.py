@@ -1,9 +1,10 @@
 from langchain.chains import LLMChain
-from transcripts import get_transcript,process, chunk_transcript
-from prompts import create_qa_prompt_template
-from ibm_llm import setup_credentials,initialize_watsonx_llm
 
-from rag_setup import create_faiss_index,setup_embedding_model,retrieve
+from transcripts import get_transcript,process, chunk_transcript
+
+from rag.prompts import create_qa_prompt_template
+from rag.ibm_llm import setup_credentials,initialize_watsonx_llm
+from rag.rag_setup import create_faiss_index,setup_embedding_model,retrieve
 
 def create_qa_chain(llm, prompt_template, verbose=True):
     """

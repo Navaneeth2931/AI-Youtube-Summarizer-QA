@@ -1,7 +1,7 @@
 import gradio as gr
 
-from summary_chain import summarize_video
-from qa_chain import answer_question
+from chains.summary_chain import summarize_video
+from chains.qa_chain import answer_question
 
 with gr.Blocks() as interface:
     # Input field for YouTube URL
@@ -24,4 +24,4 @@ with gr.Blocks() as interface:
     question_btn.click(answer_question, inputs=[video_url, question_input], outputs=answer_output)
 
 # Launch the app with specified server name and port
-interface.launch(server_name="0.0.0.0", server_port=7860)
+interface.launch(server_port=7860)

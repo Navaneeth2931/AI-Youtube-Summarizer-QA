@@ -1,8 +1,10 @@
 
 from langchain.chains import LLMChain
+
 from transcripts import get_transcript,process
-from prompts import create_summary_prompt
-from ibm_llm import setup_credentials,initialize_watsonx_llm
+
+from rag.prompts import create_summary_prompt
+from rag.ibm_llm import setup_credentials,initialize_watsonx_llm
 
 def create_summary_chain(llm, prompt, verbose=True):
     """
